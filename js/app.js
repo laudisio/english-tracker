@@ -1,5 +1,6 @@
 import { storage, timerStore, localAdapter } from "./storage.js";
 import { cloudEnabled, isLoggedIn, login, logout } from "./auth.js";
+import { renderProgress } from "./progress.js";
 
 const $ = (sel) => document.querySelector(sel);
 let sessions = [];
@@ -369,6 +370,7 @@ function render() {
   renderTimer();
   renderToday();
   renderDashboard();
+  renderProgress($("#view-progress"), sessions);
   renderHistory();
   renderNames();
 }
@@ -447,6 +449,12 @@ async function init() {
   if (cloudEnabled() && !isLoggedIn()) return showLogin();
   await start();
 }
+
+let resizeTimer;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => renderProgress($("#view-progress"), sessions), 150);
+});
 
 // Ao voltar para o app (ex.: depois de ver a Tela de Início no iPhone), atualiza o tempo na hora.
 document.addEventListener("visibilitychange", () => {
