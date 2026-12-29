@@ -17,14 +17,7 @@
 <body>
   <header class="topbar">
     <h1>English Tracker <span id="mode-badge" class="badge"></span></h1>
-    <nav class="tabs hidden" id="tabs">
-      <button class="tab active" data-view="timer">Cronômetro</button>
-      <button class="tab" data-view="manual">Lançar período</button>
-      <button class="tab" data-view="dashboard">Dashboard</button>
-      <button class="tab" data-view="progress">Progresso</button>
-      <button class="tab" data-view="history">Histórico</button>
-      <button id="btn-logout" class="tab hidden">Sair</button>
-    </nav>
+    <button id="btn-logout" class="btn ghost logout-btn hidden" type="button">Sair</button>
   </header>
 
   <section id="login" class="login hidden">
@@ -133,6 +126,53 @@
       </div>
     </section>
   </main>
+
+  <nav class="tabs hidden" id="tabs" aria-label="Navegação principal">
+    <div class="tabs-inner">
+      <button class="tab active" type="button" data-view="timer" aria-label="Cronômetro">
+        <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="13" r="8" />
+          <path d="M12 9v4l2.5 2.5" />
+          <path d="M9 2h6" />
+          <path d="M12 2v3" />
+        </svg>
+        <span>Cronômetro</span>
+      </button>
+      <button class="tab" type="button" data-view="manual" aria-label="Lançar período">
+        <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 8v8" />
+          <path d="M8 12h8" />
+        </svg>
+        <span>Lançar</span>
+      </button>
+      <button class="tab" type="button" data-view="dashboard" aria-label="Dashboard">
+        <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 20h16" />
+          <rect x="6" y="12" width="3" height="8" rx="1" />
+          <rect x="10.5" y="7" width="3" height="13" rx="1" />
+          <rect x="15" y="4" width="3" height="16" rx="1" />
+        </svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="tab" type="button" data-view="progress" aria-label="Progresso">
+        <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="5" />
+          <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+        </svg>
+        <span>Progresso</span>
+      </button>
+      <button class="tab" type="button" data-view="history" aria-label="Histórico">
+        <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+          <path d="M12 7v5l3 2" />
+        </svg>
+        <span>Histórico</span>
+      </button>
+    </div>
+  </nav>
 
   <datalist id="activity-names"></datalist>
   <script type="module" src="js/app.js"></script>

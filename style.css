@@ -24,14 +24,43 @@ body {
   padding-right: max(24px, env(safe-area-inset-right));
 }
 .topbar h1 { margin: 0; font-size: 1.3rem; }
-.tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.logout-btn { padding: 6px 12px; font-size: .85rem; color: var(--muted); }
+.logout-btn:hover { color: var(--text); }
+.tabs {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
+  background: rgba(15, 23, 42, .92);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+.tabs-inner {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  max-width: 960px; margin: 0 auto;
+}
 .tab {
-  background: none; border: 1px solid transparent; color: var(--muted);
-  padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: .95rem;
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  min-height: 58px; padding: 8px 4px;
+  background: none; border: none; color: var(--muted);
+  cursor: pointer; font-size: .72rem; font-weight: 500; line-height: 1;
+  -webkit-tap-highlight-color: transparent; user-select: none;
+  transition: color .15s ease;
 }
 .tab:hover { color: var(--text); }
-.tab.active { color: var(--text); background: var(--card); border-color: var(--border); }
-main { max-width: 960px; margin: 0 auto; padding: 24px; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+.tab.active { color: var(--primary); }
+.tab.active::before {
+  content: ""; position: absolute; top: 0; left: 20%; right: 20%;
+  height: 2px; background: var(--primary); border-radius: 0 0 2px 2px;
+}
+.tab-icon {
+  width: 22px; height: 22px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.tab span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+main { max-width: 960px; margin: 0 auto; padding: 24px; padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 .view { display: none; }
 .view.active { display: block; }
 .card {

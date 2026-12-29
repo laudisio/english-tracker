@@ -53,10 +53,11 @@ function escapeHtml(s) {
 }
 
 // ---------- abas ----------
-document.querySelectorAll(".tab").forEach((btn) => {
+document.querySelectorAll(".tab[data-view]").forEach((btn) => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b === btn));
+    document.querySelectorAll(".tab[data-view]").forEach((b) => b.classList.toggle("active", b === btn));
     document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === `view-${btn.dataset.view}`));
+    window.scrollTo({ top: 0, behavior: "instant" });
     render();
   });
 });
@@ -398,6 +399,7 @@ function showApp() {
 function showLogin() {
   $("#app").classList.add("hidden");
   $("#tabs").classList.add("hidden");
+  $("#btn-logout").classList.add("hidden");
   $("#login").classList.remove("hidden");
   $("#login-email").focus();
 }
