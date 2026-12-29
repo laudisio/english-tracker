@@ -1,6 +1,6 @@
 // Service worker: guarda os arquivos do site para abrir rápido e offline.
 // Estratégia "rede primeiro": sempre tenta a versão mais nova e usa o cache se estiver sem internet.
-const CACHE = "english-tracker-v7";
+const CACHE = "english-tracker-v8";
 const ASSETS = [
   "./",
   "index.html",
@@ -33,7 +33,7 @@ self.addEventListener("fetch", (e) => {
   // Só arquivos do próprio site; login (Cognito) e API sempre vão direto para a rede.
   if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
   e.respondWith(
-    fetch(request)
+    fetch(request, { cache: "no-cache" })
       .then((res) => {
         if (res.ok) {
           const copy = res.clone();

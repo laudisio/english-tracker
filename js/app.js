@@ -57,7 +57,7 @@ document.querySelectorAll(".tab[data-view]").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".tab[data-view]").forEach((b) => b.classList.toggle("active", b === btn));
     document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === `view-${btn.dataset.view}`));
-    $("#app").scrollTop = 0;
+    window.scrollTo({ top: 0, behavior: "instant" });
     render();
   });
 });
